@@ -1,0 +1,59 @@
+1. Palindrome or not :
+
+
+import java.util.Scanner;
+class Solution {
+    static boolean isPalin(String str) {
+        int left = 0;
+        int right = str.length() - 1;
+        while (left < right) {
+            if (str.charAt(left) != str.charAt(right))
+                return false;
+            left++;
+            right--;
+        }
+        return true;
+    }
+}
+public class Main{
+    public static void main(String[] args) { 
+        Scanner ip = new Scanner(System.in);
+        String str = ip.nextLine();
+        boolean res = Solution.isPalin(str);
+        if (res)
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not A Palindrome");
+        ip.close();
+    }
+}
+
+
+2. Second Largest Element :
+
+import java.util.Scanner;
+public class SecondLargestInArray {
+    public static void main(String[] args) {
+        Scanner ip = new Scanner(System.in);
+        int n = ip.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n ; i++)
+            arr[i] = ip.nextInt();
+        int largest = Integer.MIN_VALUE;
+        int secondLargest = Integer.MIN_VALUE;
+
+        for (int num : arr) {
+            if (num > largest) {
+                secondLargest = largest;
+                largest = num;
+            } else if (num > secondLargest && num != largest) {
+                secondLargest = num;
+            }
+        }
+        if (secondLargest == Integer.MIN_VALUE) {
+            System.out.println("No second largest element found.");
+        } else {
+            System.out.println("Second largest element: " + secondLargest);
+        }
+    }
+}
